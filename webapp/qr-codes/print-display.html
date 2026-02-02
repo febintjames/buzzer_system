@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code - Host Display</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #667eea 0%, #667eeadd 100%);
+            color: white;
+            text-align: center;
+            padding: 20mm;
+        }
+        
+        .header {
+            margin-bottom: 15mm;
+        }
+        
+        .title {
+            font-size: 48pt;
+            font-weight: 900;
+            margin-bottom: 5mm;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 18pt;
+            opacity: 0.9;
+        }
+        
+        .qr-container {
+            background: white;
+            padding: 10mm;
+            border-radius: 15mm;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 15mm;
+        }
+        
+        .qr-code {
+            width: 100mm;
+            height: 100mm;
+        }
+        
+        .url {
+            font-size: 14pt;
+            background: rgba(255,255,255,0.2);
+            padding: 5mm 10mm;
+            border-radius: 5mm;
+            margin-bottom: 10mm;
+            word-break: break-all;
+        }
+        
+        .instructions {
+            font-size: 16pt;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .number {
+            font-size: 120pt;
+            font-weight: 900;
+            position: absolute;
+            bottom: 30mm;
+            right: 30mm;
+            opacity: 0.15;
+        }
+        
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">🎯 Host Display</div>
+        <div class="subtitle">Quiz Buzzer System</div>
+    </div>
+    
+    <div class="qr-container">
+        <img src="display.png" class="qr-code" alt="QR Code">
+    </div>
+    
+    <div class="url">http://10.11.0.217:3000/display</div>
+    
+    <div class="instructions">
+        📱 Scan this QR code with your phone camera<br>
+        ✍️ Enter your name<br>
+        🔔 Press BUZZ when you know the answer!
+    </div>
+    
+    
+</body>
+</html>
+        

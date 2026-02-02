@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Buzzer System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 3rem;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        a {
+            display: block;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .display-link {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .ip-info {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .ip-info h3 {
+            color: #888;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .ip {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .instructions {
+            margin-top: 2rem;
+            text-align: left;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 1rem;
+            color: #888;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+            line-height: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 Quiz Buzzer</h1>
+        <p class="subtitle">Real-time Wireless Buzzer System</p>
+
+        <div class="links">
+            <a href="/display" class="display-link">📺 Host Display</a>
+            <a href="/buzzer/1">📱 Contestant 1</a>
+            <a href="/buzzer/2">📱 Contestant 2</a>
+            <a href="/buzzer/3">📱 Contestant 3</a>
+            <a href="/buzzer/4">📱 Contestant 4</a>
+            <a href="/buzzer/5">📱 Contestant 5</a>
+        </div>
+
+        <div class="ip-info">
+            <h3>Server Address</h3>
+            <div class="ip" id="serverIp">Loading...</div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 How to Use</h3>
+            <ol>
+                <li>Connect all phones to the same WiFi network</li>
+                <li>Open the Host Display on main screen</li>
+                <li>Give each contestant their buzzer link</li>
+                <li>Quiz time! 🎉</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        fetch('/api/ip')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('serverIp').textContent = `${data.ip}:${data.port}`;
+            })
+            .catch(() => {
+                document.getElementById('serverIp').textContent = 'localhost:3000';
+            });
+    </script>
+</body>
+
+</html>

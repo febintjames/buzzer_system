@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buzzer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        :root {
+            --color-1: #ff4757;
+            --color-2: #3742fa;
+            --color-3: #2ed573;
+            --color-4: #ffa502;
+            --color-5: #a55eea;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Contestant Colors */
+        body.contestant-1 {
+            background: linear-gradient(135deg, #ff4757, #ff6b81);
+        }
+
+        body.contestant-2 {
+            background: linear-gradient(135deg, #3742fa, #5352ed);
+        }
+
+        body.contestant-3 {
+            background: linear-gradient(135deg, #2ed573, #7bed9f);
+        }
+
+        body.contestant-4 {
+            background: linear-gradient(135deg, #ffa502, #eccc68);
+        }
+
+        body.contestant-5 {
+            background: linear-gradient(135deg, #a55eea, #be89f7);
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5vh 20px;
+        }
+
+        .header-info {
+            margin-bottom: 2vh;
+        }
+
+        .contestant-id {
+            font-size: 5vmin;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.5rem;
+        }
+
+        .contestant-name {
+            font-size: 4vmin;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Big Buzzer Button */
+        .buzzer-btn {
+            width: 60vmin;
+            height: 60vmin;
+            max-width: 400px;
+            max-height: 400px;
+            min-width: 250px;
+            min-height: 250px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.2),
+                inset 0 -8px 25px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.1s ease;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .buzzer-btn:active {
+            transform: scale(0.95) translateY(5px);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.25),
+                0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .buzzer-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(1);
+        }
+
+        .buzzer-btn.winner {
+            animation: pulse-winner 0.5s ease infinite alternate;
+        }
+
+        @keyframes pulse-winner {
+            from {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+
+            to {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 30px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .buzzer-text .icon {
+            font-size: 15vmin;
+            display: block;
+            margin-bottom: 1vh;
+        }
+
+        .buzzer-text .text {
+            font-size: 6vmin;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #333;
+        }
+
+        .status {
+            padding: 1.5rem;
+            width: 100%;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            color: white;
+            font-size: 4vmin;
+            backdrop-filter: blur(5px);
+        }
+
+        .status.locked {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .status.winner {
+            background: rgba(255, 215, 0, 0.4);
+            animation: glow 1s ease infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            }
+        }
+
+        .name-input-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .name-input-container.hidden {
+            display: none;
+        }
+
+        .name-form {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .name-form h2 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .name-form input {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .name-form button {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .connection-status {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ff4757;
+            z-index: 50;
+        }
+
+        .connection-status.connected {
+            background: #2ed573;
+            box-shadow: 0 0 10px #2ed573;
+        }
+
+        .orientation-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #000;
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .orientation-warning .icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: rotate 2s infinite ease-in-out;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-90deg);
+            }
+
+            50% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @media screen and (orientation: landscape) {
+            .orientation-warning {
+                display: flex;
+            }
+        }
+
+        .anti-cheat-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 0, 0, 0.95);
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .anti-cheat-warning.visible {
+            display: flex;
+        }
+
+        .anti-cheat-warning h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .anti-cheat-warning p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="connection-status" id="connectionStatus"></div>
+
+    <div class="orientation-warning">
+        <div class="icon">📱</div>
+        <h1>Please Rotate Your Phone</h1>
+        <p>This quiz works best in Portrait mode.</p>
+    </div>
+
+    <div class="anti-cheat-warning" id="antiCheat">
+        <div style="font-size: 5rem; margin-bottom: 1rem;">⚠️</div>
+        <h1>CHEATING MONITOR</h1>
+        <p>You left the app! The host has been notified.</p>
+        <button onclick="dismissAntiCheat()"
+            style="margin-top: 2rem; padding: 1rem 2rem; border: none; background: white; color: red; font-weight: bold; border-radius: 8px;">I'M
+            BACK</button>
+    </div>
+
+    <div class="name-input-container" id="nameModal">
+        <div class="name-form">
+            <h2>Enter Your Name</h2>
+            <input type="text" id="nameInput" placeholder="Your name..." maxlength="20">
+            <button onclick="submitName()">START QUIZ</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header-info">
+            <div class="contestant-id" id="contestantId">Contestant</div>
+            <div class="contestant-name" id="contestantName"></div>
+        </div>
+
+        <button class="buzzer-btn" id="buzzerBtn" onclick="buzz()">
+            <div class="buzzer-text">
+                <span class="icon">🔔</span>
+                <span class="text">BUZZ!</span>
+            </div>
+        </button>
+
+        <div class="status ready" id="status">Ready to buzz!</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        // Get contestant ID from URL
+        const pathParts = window.location.pathname.split('/');
+        const contestantId = parseInt(pathParts[pathParts.length - 1]) || 1;
+
+        let contestantName = '';
+        let isLocked = false;
+        let isWinner = false;
+
+        // Socket connection
+        const socket = io();
+
+        // Set body color based on contestant ID
+        document.body.classList.add(`contestant-${contestantId}`);
+        document.getElementById('contestantId').textContent = `Contestant ${contestantId}`;
+
+        // Anti-Cheat: Visibility API
+        document.addEventListener('visibilitychange', () => {
+            const hasFocus = !document.hidden;
+            socket.emit('focus-change', { id: contestantId, hasFocus });
+
+            if (!hasFocus) {
+                // Warning logic handled by host display mostly
+            }
+        });
+
+        // Prevent accidental back navigation
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+
+        function dismissAntiCheat() {
+            document.getElementById('antiCheat').classList.remove('visible');
+            socket.emit('focus-change', { id: contestantId, hasFocus: true });
+        }
+
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(err => console.log('Fullscreen blocked:', err));
+            } else if (elem.webkitRequestFullscreen) { /* Safari */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // Connection status
+        socket.on('connect', () => {
+            document.getElementById('connectionStatus').classList.add('connected');
+            if (contestantName) {
+                socket.emit('register-contestant', { id: contestantId, name: contestantName });
+            }
+        });
+
+        socket.on('disconnect', () => {
+            document.getElementById('connectionStatus').classList.remove('connected');
+        });
+
+        // System state
+        socket.on('system-state', (state) => {
+            isLocked = state.isLocked;
+            updateUI();
+        });
+
+        // Winner announcement
+        socket.on('buzz-winner', (winner) => {
+            isLocked = true;
+            isWinner = winner.id === contestantId;
+            updateUI();
+
+            if (isWinner) {
+                vibrate();
+            }
+        });
+
+        // System reset
+        socket.on('system-reset', () => {
+            isLocked = false;
+            isWinner = false;
+            updateUI();
+        });
+
+        // Submit name
+        function submitName() {
+            const input = document.getElementById('nameInput');
+            contestantName = input.value.trim() || `Contestant ${contestantId}`;
+
+            document.getElementById('nameModal').classList.add('hidden');
+            document.getElementById('contestantName').textContent = contestantName;
+
+            socket.emit('register-contestant', { id: contestantId, name: contestantName });
+
+            // Auto enter fullscreen on user interaction
+            enterFullscreen();
+        }
+
+        // Handle enter key in name input
+        document.getElementById('nameInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') submitName();
+        });
+
+        // Buzz function
+        function buzz() {
+            if (isLocked) return;
+
+            socket.emit('buzz', { id: contestantId, name: contestantName });
+            vibrate();
+        }
+
+        // Vibrate device
+        function vibrate() {
+            if (navigator.vibrate) {
+                navigator.vibrate(200);
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            const btn = document.getElementById('buzzerBtn');
+            const status = document.getElementById('status');
+
+            if (isWinner) {
+                btn.classList.add('winner');
+                btn.classList.remove('disabled');
+                status.textContent = '🏆 YOU WON!';
+                status.className = 'status winner';
+            } else if (isLocked) {
+                btn.classList.add('disabled');
+                btn.classList.remove('winner');
+                status.textContent = 'Someone else buzzed first...';
+                status.className = 'status locked';
+            } else {
+                btn.classList.remove('disabled', 'winner');
+                status.textContent = 'Ready to buzz!';
+                status.className = 'status ready';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Display - Host View</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            min-height: 40vh;
+        }
+
+        .waiting-display {
+            text-align: center;
+        }
+
+        .waiting-display.hidden {
+            display: none;
+        }
+
+        .waiting-icon {
+            font-size: 6rem;
+            animation: pulse 2s ease infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.1);
+            }
+        }
+
+        .waiting-text {
+            font-size: 2rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .winner-display {
+            display: none;
+            text-align: center;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.15);
+        }
+
+        .winner-display.show {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .winner-trophy {
+            font-size: 8rem;
+            animation: bounce 0.6s ease infinite alternate;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-20px);
+            }
+        }
+
+        .winner-name {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin: 0.5rem 0;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .winner-id {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contestants-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contestants-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .contestants-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contestant-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .contestant-card.connected {
+            border-color: rgba(46, 213, 115, 0.5);
+        }
+
+        .contestant-card.winner {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: #ffd700;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contestant-card.locked {
+            opacity: 0.3;
+        }
+
+        .contestant-card.cheater {
+            border-color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+            animation: shake 0.5s ease infinite;
+        }
+
+        .contestant-card.cheater::after {
+            content: "⚠️ LEFT APP";
+            display: block;
+            color: #ff4757;
+            font-weight: 800;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .contestant-led {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            background: #333;
+            transition: all 0.2s;
+        }
+
+        .contestant-card.connected .contestant-led {
+            background: #2ed573;
+            box-shadow: 0 0 10px #2ed573;
+        }
+
+        .contestant-number {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .contestant-card:nth-child(1) .contestant-number {
+            color: #ff4757;
+        }
+
+        .contestant-card:nth-child(2) .contestant-number {
+            color: #3742fa;
+        }
+
+        .contestant-card:nth-child(3) .contestant-number {
+            color: #2ed573;
+        }
+
+        .contestant-card:nth-child(4) .contestant-number {
+            color: #ffa502;
+        }
+
+        .contestant-card:nth-child(5) .contestant-number {
+            color: #a55eea;
+        }
+
+        .contestant-name {
+            font-size: 0.9rem;
+            color: #ccc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 1rem;
+        }
+
+        .btn-reset {
+            padding: 1.2rem 4rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(118, 75, 162, 0.6);
+        }
+
+        .btn-reset:active {
+            transform: translateY(2px);
+        }
+
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sound-status-text {
+            font-size: 1rem;
+            color: #fff;
+            display: none;
+        }
+
+        .sound-toggle:hover .sound-status-text {
+            display: block;
+        }
+
+        .server-info {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🎯 Quiz Buzzer System</h1>
+    </div>
+
+    <div class="main-display">
+        <div class="waiting-display" id="waitingDisplay">
+            <div class="waiting-icon">🔔</div>
+            <div class="waiting-text">Waiting for buzzes...</div>
+        </div>
+
+        <div class="winner-display" id="winnerDisplay">
+            <div class="winner-trophy">🏆</div>
+            <div class="winner-id" id="winnerId">Contestant 1</div>
+            <div class="winner-name" id="winnerName">Player Name</div>
+        </div>
+    </div>
+
+    <div class="contestants-bar">
+        <div class="contestants-grid" id="contestantsGrid">
+            <div class="contestant-card" data-id="1">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">1</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="2">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">2</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="3">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">3</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="4">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">4</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="5">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">5</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-reset" onclick="resetSystem()">🔄 RESET SYSTEM</button>
+        </div>
+    </div>
+
+    <div class="server-info">
+        Server: <span id="serverUrl">Loading...</span>
+    </div>
+
+    <button class="sound-toggle" id="soundToggle" onclick="ensureAudioContext()">
+        <span class="sound-icon">🔈</span>
+        <span class="sound-status-text" id="soundStatusText">Click to Enable Sound</span>
+    </button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let isLocked = false;
+        let winner = null;
+        let contestants = {};
+        let soundEnabled = true;
+        let audioContext = null;
+        let knownCheaters = new Set();
+
+        // Strict Audio Context initialization
+        function ensureAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (audioContext.state === 'suspended') {
+                audioContext.resume().then(() => {
+                    console.log('AudioContext resumed!');
+                    updateSoundUI();
+                    playResetSound(); // Test sound
+                });
+            } else if (audioContext.state === 'running') {
+                toggleSound(); // If already running, allow toggling mute
+            }
+            updateSoundUI();
+        }
+
+        // Try to init on any click
+        document.body.addEventListener('click', () => {
+            if (!audioContext || audioContext.state === 'suspended') {
+                ensureAudioContext();
+            }
+        }, { once: true });
+
+        function updateSoundUI() {
+            const btn = document.getElementById('soundToggle');
+            const icon = btn.querySelector('.sound-icon');
+            const text = document.getElementById('soundStatusText');
+
+            if (!audioContext) {
+                icon.textContent = '🔇';
+                text.textContent = 'Click to Enable Sound';
+                return;
+            }
+
+            if (soundEnabled && audioContext.state === 'running') {
+                icon.textContent = '🔊';
+                text.textContent = 'Sound On';
+            } else {
+                icon.textContent = '🔇';
+                text.textContent = 'Sound Off';
+            }
+        }
+
+        let buzzerAudio = new Audio('/sounds/buzzer.mp3');
+        buzzerAudio.load();
+
+        function playBuzzerSound() {
+            if (!soundEnabled) return;
+            buzzerAudio.currentTime = 0;
+            buzzerAudio.play().catch(e => console.log('Audio play failed:', e));
+        }
+
+        function playResetSound() {
+            if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
+
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+
+            osc.frequency.value = 440;
+            osc.type = 'sine';
+
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.3);
+        }
+
+        function playCheatSound() {
+            if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
+
+            const now = audioContext.currentTime;
+
+            // LOUDER beep
+            const osc1 = audioContext.createOscillator();
+            const gain1 = audioContext.createGain();
+            osc1.connect(gain1);
+            gain1.connect(audioContext.destination);
+
+            osc1.type = 'square'; // Maximum annoyance/audibility
+            osc1.frequency.value = 880; // High pitch alert
+
+            gain1.gain.setValueAtTime(0.6, now);
+            gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+            osc1.start(now);
+            osc1.stop(now + 0.3);
+
+            // Second beep
+            const osc2 = audioContext.createOscillator();
+            const gain2 = audioContext.createGain();
+            osc2.connect(gain2);
+            gain2.connect(audioContext.destination);
+
+            osc2.type = 'square';
+            osc2.frequency.value = 587; // D5
+
+            gain2.gain.setValueAtTime(0.6, now + 0.4);
+            gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.7);
+
+            osc2.start(now + 0.4);
+            osc2.stop(now + 0.7);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            updateSoundUI();
+        }
+
+        // Setup socket events
+        socket.on('connect', () => socket.emit('register-display'));
+
+        fetch('/api/ip')
+            .then(res => res.json())
+            .then(data => document.getElementById('serverUrl').textContent = `${data.ip}:${data.port}`);
+
+        socket.on('system-state', (state) => {
+            isLocked = state.isLocked;
+            winner = state.winner;
+            if (state.contestants) updateContestants(state.contestants);
+            updateUI();
+        });
+
+        socket.on('contestants-update', updateContestants);
+
+        socket.on('buzz-winner', (winnerData) => {
+            isLocked = true;
+            winner = winnerData;
+            playBuzzerSound();
+            updateUI();
+        });
+
+        socket.on('system-reset', () => {
+            isLocked = false;
+            winner = null;
+            playResetSound();
+            updateUI();
+        });
+
+        function updateUI() {
+            const waitingDisplay = document.getElementById('waitingDisplay');
+            const winnerDisplay = document.getElementById('winnerDisplay');
+
+            if (winner) {
+                waitingDisplay.classList.add('hidden');
+                winnerDisplay.classList.add('show');
+
+                document.getElementById('winnerId').textContent = `Contestant ${winner.id}`;
+                document.getElementById('winnerName').textContent = winner.name;
+
+                document.querySelectorAll('.contestant-card').forEach(card => {
+                    const id = parseInt(card.dataset.id);
+                    if (id === winner.id) {
+                        card.classList.add('winner');
+                        card.classList.remove('locked');
+                    } else {
+                        card.classList.add('locked');
+                        card.classList.remove('winner');
+                    }
+                });
+            } else {
+                waitingDisplay.classList.remove('hidden');
+                winnerDisplay.classList.remove('show');
+
+                document.querySelectorAll('.contestant-card').forEach(card => {
+                    card.classList.remove('winner', 'locked');
+                });
+            }
+        }
+
+        function updateContestants(data) {
+            for (const id in data) {
+                const card = document.querySelector(`.contestant-card[data-id="${id}"]`);
+                if (card) {
+                    card.querySelector('.contestant-name').textContent = data[id].name;
+                    if (data[id].connected) {
+                        card.classList.add('connected');
+
+                        // Check Anti-Cheat Focus Status
+                        if (data[id].hasFocus === false) {
+                            card.classList.add('cheater');
+                            // Play sound if this is a NEW cheat event
+                            if (!knownCheaters.has(id)) {
+                                playCheatSound();
+                                knownCheaters.add(id);
+                            }
+                        } else {
+                            card.classList.remove('cheater');
+                            knownCheaters.delete(id);
+                        }
+                    } else {
+                        card.classList.remove('connected', 'cheater');
+                        knownCheaters.delete(id);
+                    }
+                }
+            }
+        }
+
+        function resetSystem() {
+            socket.emit('reset');
+        }
+    </script>
+</body>
+
+</html>

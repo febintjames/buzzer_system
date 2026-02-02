@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Buzzer Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Quiz Buzzer System</h1>
+            <p class="subtitle">5-Contestant Lockout Simulator</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-indicator" id="systemStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">System Ready</span>
+            </div>
+            <button class="reset-btn" id="resetBtn" onclick="resetSystem()">
+                🔄 RESET
+            </button>
+        </div>
+
+        <div class="winner-display" id="winnerDisplay">
+            <div class="winner-content">
+                <span class="trophy">🏆</span>
+                <h2 id="winnerText">Contestant 1 Buzzed First!</h2>
+            </div>
+        </div>
+
+        <div class="buzzers-container">
+            <div class="buzzer-card" id="buzzer1" data-contestant="1">
+                <div class="led" id="led1"></div>
+                <button class="buzzer-btn" onclick="buzz(1)" data-key="1">
+                    <span class="contestant-num">1</span>
+                </button>
+                <span class="key-hint">Press 1</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer2" data-contestant="2">
+                <div class="led" id="led2"></div>
+                <button class="buzzer-btn" onclick="buzz(2)" data-key="2">
+                    <span class="contestant-num">2</span>
+                </button>
+                <span class="key-hint">Press 2</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer3" data-contestant="3">
+                <div class="led" id="led3"></div>
+                <button class="buzzer-btn" onclick="buzz(3)" data-key="3">
+                    <span class="contestant-num">3</span>
+                </button>
+                <span class="key-hint">Press 3</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer4" data-contestant="4">
+                <div class="led" id="led4"></div>
+                <button class="buzzer-btn" onclick="buzz(4)" data-key="4">
+                    <span class="contestant-num">4</span>
+                </button>
+                <span class="key-hint">Press 4</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer5" data-contestant="5">
+                <div class="led" id="led5"></div>
+                <button class="buzzer-btn" onclick="buzz(5)" data-key="5">
+                    <span class="contestant-num">5</span>
+                </button>
+                <span class="key-hint">Press 5</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            <div class="shortcuts">
+                <span class="shortcut"><kbd>1-5</kbd> Buzz</span>
+                <span class="shortcut"><kbd>R</kbd> Reset</span>
+                <span class="shortcut"><kbd>Space</kbd> Reset</span>
+            </div>
+        </div>
+
+        <div class="log-container">
+            <h3>📋 Event Log</h3>
+            <div class="log" id="eventLog"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

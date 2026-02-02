@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Buzzer - All QR Codes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+        
+        .server-info {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 0 auto 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .server-info span {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .print-links {
+            text-align: center;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .print-links a {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .print-links a:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .qr-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .qr-card:hover {
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-5px);
+        }
+        
+        .qr-card.contestant-1 { border-color: rgba(255,71,87,0.5); }
+        .qr-card.contestant-2 { border-color: rgba(55,66,250,0.5); }
+        .qr-card.contestant-3 { border-color: rgba(46,213,115,0.5); }
+        .qr-card.contestant-4 { border-color: rgba(255,165,2,0.5); }
+        .qr-card.contestant-5 { border-color: rgba(165,94,234,0.5); }
+        .qr-card.display { border-color: rgba(102,126,234,0.5); }
+        
+        .qr-card img {
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .qr-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .qr-card p {
+            color: #888;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-bottom: 1rem;
+        }
+        
+        .qr-card .print-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .qr-card .print-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        @media print {
+            body { background: white; color: black; }
+            .qr-card { border: 2px solid #333; page-break-inside: avoid; }
+            .qr-card p { color: #333; }
+            .print-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Quiz Buzzer System</h1>
+    <p class="subtitle">Scan QR codes to join</p>
+    
+    <div style="text-align: center;">
+        <div class="server-info">
+            Server: <span>http://10.11.0.217:3000</span>
+        </div>
+    </div>
+    
+    <div class="print-links">
+        <a href="print-display.html" target="_blank">🖨️ Print Host Display QR</a>
+        <a href="print-buzzer-1.html" target="_blank">🖨️ Print Contestant 1</a>
+        <a href="print-buzzer-2.html" target="_blank">🖨️ Print Contestant 2</a>
+        <a href="print-buzzer-3.html" target="_blank">🖨️ Print Contestant 3</a>
+        <a href="print-buzzer-4.html" target="_blank">🖨️ Print Contestant 4</a>
+        <a href="print-buzzer-5.html" target="_blank">🖨️ Print Contestant 5</a>
+    </div>
+    
+    <div class="grid">
+        
+        <div class="qr-card display">
+            <img src="display.png" alt="Host Display">
+            <h3>Host Display</h3>
+            <p>http://10.11.0.217:3000/display</p>
+            <a href="print-display.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+        <div class="qr-card contestant-1">
+            <img src="buzzer-1.png" alt="Contestant 1">
+            <h3>Contestant 1</h3>
+            <p>http://10.11.0.217:3000/buzzer/1</p>
+            <a href="print-buzzer-1.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+        <div class="qr-card contestant-2">
+            <img src="buzzer-2.png" alt="Contestant 2">
+            <h3>Contestant 2</h3>
+            <p>http://10.11.0.217:3000/buzzer/2</p>
+            <a href="print-buzzer-2.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+        <div class="qr-card contestant-3">
+            <img src="buzzer-3.png" alt="Contestant 3">
+            <h3>Contestant 3</h3>
+            <p>http://10.11.0.217:3000/buzzer/3</p>
+            <a href="print-buzzer-3.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+        <div class="qr-card contestant-4">
+            <img src="buzzer-4.png" alt="Contestant 4">
+            <h3>Contestant 4</h3>
+            <p>http://10.11.0.217:3000/buzzer/4</p>
+            <a href="print-buzzer-4.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+        <div class="qr-card contestant-5">
+            <img src="buzzer-5.png" alt="Contestant 5">
+            <h3>Contestant 5</h3>
+            <p>http://10.11.0.217:3000/buzzer/5</p>
+            <a href="print-buzzer-5.html" target="_blank" class="print-btn">🖨️ Print Full Page</a>
+        </div>
+        
+    </div>
+</body>
+</html>
+    
