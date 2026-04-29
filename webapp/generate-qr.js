@@ -38,10 +38,14 @@ const colors = {
     2: { bg: '#3742fa', name: 'Blue' },
     3: { bg: '#2ed573', name: 'Green' },
     4: { bg: '#ffa502', name: 'Orange' },
-    5: { bg: '#a55eea', name: 'Purple' }
+    5: { bg: '#a55eea', name: 'Purple' },
+    6: { bg: '#1e90ff', name: 'DodgerBlue' },
+    7: { bg: '#ff1493', name: 'DeepPink' },
+    8: { bg: '#00ced1', name: 'DarkTurquoise' },
+    9: { bg: '#ff8c00', name: 'DarkOrange' },
+    10: { bg: '#8a2be2', name: 'BlueViolet' }
 };
 
-// Generate QR codes
 const pages = [
     { name: 'display', url: `${BASE_URL}/display`, label: 'Host Display', color: '#667eea' },
     { name: 'buzzer-1', url: `${BASE_URL}/buzzer/1`, label: 'Contestant 1', id: 1 },
@@ -49,6 +53,11 @@ const pages = [
     { name: 'buzzer-3', url: `${BASE_URL}/buzzer/3`, label: 'Contestant 3', id: 3 },
     { name: 'buzzer-4', url: `${BASE_URL}/buzzer/4`, label: 'Contestant 4', id: 4 },
     { name: 'buzzer-5', url: `${BASE_URL}/buzzer/5`, label: 'Contestant 5', id: 5 },
+    { name: 'buzzer-6', url: `${BASE_URL}/buzzer/6`, label: 'Contestant 6', id: 6 },
+    { name: 'buzzer-7', url: `${BASE_URL}/buzzer/7`, label: 'Contestant 7', id: 7 },
+    { name: 'buzzer-8', url: `${BASE_URL}/buzzer/8`, label: 'Contestant 8', id: 8 },
+    { name: 'buzzer-9', url: `${BASE_URL}/buzzer/9`, label: 'Contestant 9', id: 9 },
+    { name: 'buzzer-10', url: `${BASE_URL}/buzzer/10`, label: 'Contestant 10', id: 10 },
 ];
 
 console.log('\n========================================');
@@ -295,6 +304,11 @@ async function generateAll() {
         .qr-card.contestant-3 { border-color: rgba(46,213,115,0.5); }
         .qr-card.contestant-4 { border-color: rgba(255,165,2,0.5); }
         .qr-card.contestant-5 { border-color: rgba(165,94,234,0.5); }
+        .qr-card.contestant-6 { border-color: rgba(30,144,255,0.5); }
+        .qr-card.contestant-7 { border-color: rgba(255,20,147,0.5); }
+        .qr-card.contestant-8 { border-color: rgba(0,206,209,0.5); }
+        .qr-card.contestant-9 { border-color: rgba(255,140,0,0.5); }
+        .qr-card.contestant-10 { border-color: rgba(138,43,226,0.5); }
         .qr-card.display { border-color: rgba(102,126,234,0.5); }
         
         .qr-card img {
@@ -356,6 +370,11 @@ async function generateAll() {
         <a href="print-buzzer-3.html" target="_blank">🖨️ Print Contestant 3</a>
         <a href="print-buzzer-4.html" target="_blank">🖨️ Print Contestant 4</a>
         <a href="print-buzzer-5.html" target="_blank">🖨️ Print Contestant 5</a>
+        <a href="print-buzzer-6.html" target="_blank">🖨️ Print Contestant 6</a>
+        <a href="print-buzzer-7.html" target="_blank">🖨️ Print Contestant 7</a>
+        <a href="print-buzzer-8.html" target="_blank">🖨️ Print Contestant 8</a>
+        <a href="print-buzzer-9.html" target="_blank">🖨️ Print Contestant 9</a>
+        <a href="print-buzzer-10.html" target="_blank">🖨️ Print Contestant 10</a>
     </div>
     
     <div class="grid">
@@ -385,6 +404,11 @@ async function generateAll() {
     console.log(`  - print-buzzer-3.html    (Contestant 3 - Green)`);
     console.log(`  - print-buzzer-4.html    (Contestant 4 - Orange)`);
     console.log(`  - print-buzzer-5.html    (Contestant 5 - Purple)`);
+    console.log(`  - print-buzzer-6.html    (Contestant 6 - DodgerBlue)`);
+    console.log(`  - print-buzzer-7.html    (Contestant 7 - DeepPink)`);
+    console.log(`  - print-buzzer-8.html    (Contestant 8 - DarkTurquoise)`);
+    console.log(`  - print-buzzer-9.html    (Contestant 9 - DarkOrange)`);
+    console.log(`  - print-buzzer-10.html   (Contestant 10 - BlueViolet)`);
     console.log('\nTo print:');
     console.log('  1. Open qr-codes/index.html in browser');
     console.log('  2. Click "Print Full Page" on any QR code');
