@@ -5,7 +5,7 @@
  * ============================================
  * 
  * A real-time quiz buzzer system using Socket.IO
- * - 5 contestants use their smartphones as buzzers
+ * - 10 contestants use their smartphones as buzzers
  * - Host display shows who buzzed first with names
  * - Automatic lockout after first buzz
  * 
@@ -45,10 +45,10 @@ app.get('/display', (req, res) => {
 // Contestant buzzer page
 app.get('/buzzer/:id', (req, res) => {
     const id = parseInt(req.params.id);
-    if (id >= 1 && id <= 5) {
+    if (id >= 1 && id <= 10) {
         res.sendFile(path.join(__dirname, 'public', 'buzzer.html'));
     } else {
-        res.status(400).send('Invalid contestant ID. Use 1-5.');
+        res.status(400).send('Invalid contestant ID. Use 1-10.');
     }
 });
 
@@ -177,11 +177,9 @@ httpServer.listen(PORT, '0.0.0.0', () => {
     console.log('   🎯 QUIZ BUZZER SERVER STARTED');
     console.log('========================================\n');
     console.log(`📺 Host Display: http://${ip}:${PORT}/display`);
-    console.log(`📱 Contestant 1: http://${ip}:${PORT}/buzzer/1`);
-    console.log(`📱 Contestant 2: http://${ip}:${PORT}/buzzer/2`);
-    console.log(`📱 Contestant 3: http://${ip}:${PORT}/buzzer/3`);
-    console.log(`📱 Contestant 4: http://${ip}:${PORT}/buzzer/4`);
-    console.log(`📱 Contestant 5: http://${ip}:${PORT}/buzzer/5`);
+    for (let i = 1; i <= 10; i++) {
+        console.log(`📱 Contestant ${i}: http://${ip}:${PORT}/buzzer/${i}`);
+    }
     console.log(`\n📋 QR Codes: http://${ip}:${PORT}/qr-codes/`);
     console.log('\n========================================\n');
 });

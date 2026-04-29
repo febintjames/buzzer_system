@@ -154,12 +154,18 @@
         .contestants-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 1.5rem;
-            max-width: 1200px;
+            gap: 1.2rem;
+            max-width: 1400px;
             margin: 0 auto 2rem;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1100px) {
+            .contestants-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
             .contestants-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
@@ -259,6 +265,26 @@
             color: #a55eea;
         }
 
+        .contestant-card:nth-child(6) .contestant-number {
+            color: #ff6b9d;
+        }
+
+        .contestant-card:nth-child(7) .contestant-number {
+            color: #00d2d3;
+        }
+
+        .contestant-card:nth-child(8) .contestant-number {
+            color: #ff9f43;
+        }
+
+        .contestant-card:nth-child(9) .contestant-number {
+            color: #54a0ff;
+        }
+
+        .contestant-card:nth-child(10) .contestant-number {
+            color: #1dd1a1;
+        }
+
         .contestant-name {
             font-size: 0.9rem;
             color: #ccc;
@@ -336,6 +362,30 @@
             color: #666;
             font-size: 0.9rem;
         }
+
+        .fullscreen-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 90px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+
+        .fullscreen-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
     </style>
 </head>
 
@@ -384,6 +434,31 @@
                 <div class="contestant-number">5</div>
                 <div class="contestant-name">Waiting...</div>
             </div>
+            <div class="contestant-card" data-id="6">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">6</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="7">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">7</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="8">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">8</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="9">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">9</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
+            <div class="contestant-card" data-id="10">
+                <div class="contestant-led"></div>
+                <div class="contestant-number">10</div>
+                <div class="contestant-name">Waiting...</div>
+            </div>
         </div>
 
         <div class="controls">
@@ -398,6 +473,10 @@
     <button class="sound-toggle" id="soundToggle" onclick="ensureAudioContext()">
         <span class="sound-icon">🔈</span>
         <span class="sound-status-text" id="soundStatusText">Click to Enable Sound</span>
+    </button>
+
+    <button class="fullscreen-toggle" id="fullscreenToggle" onclick="toggleFullScreen()">
+        <span class="fullscreen-icon">⛶</span>
     </button>
 
     <script src="/socket.io/socket.io.js"></script>
@@ -615,6 +694,18 @@
 
         function resetSystem() {
             socket.emit('reset');
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
         }
     </script>
 </body>

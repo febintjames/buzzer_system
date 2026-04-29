@@ -24,9 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
 
-    // Number keys 1-5 for buzzing
-    if (['1', '2', '3', '4', '5'].includes(key)) {
+    // Number keys 1-9 for buzzing contestants 1-9, 0 for contestant 10
+    if (['1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(key)) {
         buzz(parseInt(key));
+    }
+    if (key === '0') {
+        buzz(10);
     }
 
     // R or Space for reset
@@ -156,7 +159,7 @@ function resetSystem() {
 
 // ==================== UI UPDATES ====================
 function updateUI() {
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= 10; i++) {
         const card = document.getElementById(`buzzer${i}`);
         const led = document.getElementById(`led${i}`);
 

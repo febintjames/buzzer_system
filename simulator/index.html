@@ -10,7 +10,7 @@
     <div class="container">
         <header>
             <h1>🎯 Quiz Buzzer System</h1>
-            <p class="subtitle">5-Contestant Lockout Simulator</p>
+            <p class="subtitle">10-Contestant Lockout Simulator</p>
         </header>
 
         <div class="status-bar">
@@ -70,12 +70,52 @@
                 </button>
                 <span class="key-hint">Press 5</span>
             </div>
+
+            <div class="buzzer-card" id="buzzer6" data-contestant="6">
+                <div class="led" id="led6"></div>
+                <button class="buzzer-btn" onclick="buzz(6)" data-key="6">
+                    <span class="contestant-num">6</span>
+                </button>
+                <span class="key-hint">Press 6</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer7" data-contestant="7">
+                <div class="led" id="led7"></div>
+                <button class="buzzer-btn" onclick="buzz(7)" data-key="7">
+                    <span class="contestant-num">7</span>
+                </button>
+                <span class="key-hint">Press 7</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer8" data-contestant="8">
+                <div class="led" id="led8"></div>
+                <button class="buzzer-btn" onclick="buzz(8)" data-key="8">
+                    <span class="contestant-num">8</span>
+                </button>
+                <span class="key-hint">Press 8</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer9" data-contestant="9">
+                <div class="led" id="led9"></div>
+                <button class="buzzer-btn" onclick="buzz(9)" data-key="9">
+                    <span class="contestant-num">9</span>
+                </button>
+                <span class="key-hint">Press 9</span>
+            </div>
+
+            <div class="buzzer-card" id="buzzer10" data-contestant="10">
+                <div class="led" id="led10"></div>
+                <button class="buzzer-btn" onclick="buzz(10)" data-key="0">
+                    <span class="contestant-num">10</span>
+                </button>
+                <span class="key-hint">Press 0</span>
+            </div>
         </div>
 
         <div class="instructions">
             <h3>⌨️ Keyboard Shortcuts</h3>
             <div class="shortcuts">
-                <span class="shortcut"><kbd>1-5</kbd> Buzz</span>
+                <span class="shortcut"><kbd>1-9, 0</kbd> Buzz (0 = Contestant 10)</span>
                 <span class="shortcut"><kbd>R</kbd> Reset</span>
                 <span class="shortcut"><kbd>Space</kbd> Reset</span>
             </div>
